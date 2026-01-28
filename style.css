@@ -1,0 +1,236 @@
+﻿:root {
+  color-scheme: light;
+  --bg-1: #0f1021;
+  --bg-2: #1b1d3a;
+  --accent: #ff8e3c;
+  --accent-2: #00f5d4;
+  --text: #f7f1ff;
+  --muted: #a1a1c2;
+  --panel: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 50px rgba(10, 9, 30, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Fira Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 142, 60, 0.2), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(0, 245, 212, 0.2), transparent 40%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: "Bebas Neue", "Space Grotesk", sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: 0.08em;
+  margin: 6px 0 8px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: var(--accent-2);
+}
+
+.sub {
+  max-width: 540px;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  gap: 16px;
+}
+
+.stats div {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 14px 20px;
+  min-width: 110px;
+  box-shadow: var(--shadow);
+}
+
+.stats span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stats strong {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 22px;
+  align-items: start;
+}
+
+.canvas-shell {
+  position: relative;
+  border-radius: 28px;
+  padding: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: #10112b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.overlay {
+  position: absolute;
+  inset: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 9, 30, 0.6);
+  border-radius: 22px;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-card {
+  text-align: center;
+  background: rgba(18, 18, 45, 0.85);
+  padding: 24px 26px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-card h2 {
+  margin: 0 0 8px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-block {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel-block h3 {
+  margin: 0 0 10px;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+button {
+  font-family: "Space Grotesk", "Fira Sans", sans-serif;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.primary {
+  background: linear-gradient(130deg, var(--accent), #ffbd6c);
+  color: #281302;
+  font-weight: 700;
+}
+
+.ghost {
+  width: 100%;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .arena {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .panel-block {
+    flex: 1 1 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 16px 36px;
+  }
+
+  .panel {
+    flex-direction: column;
+  }
+}

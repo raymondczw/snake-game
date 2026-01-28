@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>霓虹贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Neon Arcade</p>
+        <h1>贪吃蛇</h1>
+        <p class="sub">方向键 / WASD 控制，吃到能量方块得分。别撞墙或咬到自己。</p>
+      </div>
+      <div class="stats">
+        <div>
+          <span>得分</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span>最高</span>
+          <strong id="highScore">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="arena">
+      <div class="canvas-shell">
+        <canvas id="game" width="600" height="600" aria-label="贪吃蛇游戏"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <h2 id="overlayTitle">准备开始</h2>
+            <p id="overlayText">点击开始或按空格启动。</p>
+            <button id="startBtn" class="primary">开始游戏</button>
+          </div>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="panel-block">
+          <h3>控制</h3>
+          <div class="controls">
+            <button data-dir="up">上</button>
+            <div class="control-row">
+              <button data-dir="left">左</button>
+              <button data-dir="down">下</button>
+              <button data-dir="right">右</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h3>速度</h3>
+          <input id="speed" type="range" min="6" max="16" value="10" />
+          <p class="hint">越高越快</p>
+        </div>
+        <div class="panel-block">
+          <h3>状态</h3>
+          <button id="pauseBtn" class="ghost">暂停</button>
+          <button id="resetBtn" class="ghost">重开</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
